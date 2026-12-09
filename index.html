@@ -730,7 +730,8 @@ var state={
 // STORAGE / API
 // ============================================================
 var _cacheAtividades=null,_cacheRegistros=null,_cacheCards=null,_sincronizando=false;
-var _bufferRegistros={},_bufferTimer=null,_indicadorTimer=null;
+var _bufferRegistros=getStore('registros_pend',{}),_bufferTimer=null,_indicadorTimer=null,_despejando=false;
+var REG_CONFLITO='consultor,cliente_id,atividade_id,mes_ano';
 
 function getStore(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function setStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
@@ -748,12 +749,26 @@ async function supa(table, opts){
   return res.data;
 }
 
+async function supaAll(table, eq){
+  var db=getSB();if(!db)throw new Error('Supabase nao inicializado');
+  var out=[],from=0,step=1000;
+  while(true){
+    var q=db.from(table).select('*');
+    Object.keys(eq||{}).forEach(function(k){q=q.eq(k,eq[k]);});
+    var r=await q.order('id').range(from,from+step-1);
+    if(r.error)throw new Error(r.error.message);
+    out=out.concat(r.data||[]);
+    if(!r.data||r.data.length<step)break;
+    from+=step;
+  }
+  return out;
+}
 async function supaInsert(table, data, upsertOn){
   showSavingBar();
   try{
     var db=getSB();if(!db)throw new Error('Supabase nao inicializado');
     var rows=Array.isArray(data)?data:[data];
-    var res=upsertOn?await db.from(table).upsert(rows):await db.from(table).insert(rows);
+    var res=upsertOn?await db.from(table).upsert(rows,typeof upsertOn==='string'?{onConflict:upsertOn}:undefined):await db.from(table).insert(rows);
     if(res.error)throw new Error(res.error.message);
     return res.data||{ok:true};
   }finally{hideSavingBar();}
@@ -834,8 +849,14 @@ async function sincronizarDoSupabase(mesAno){
     setStore('atividades',mergedAtivs);_cacheAtividades=mergedAtivs;
 
     showProgress(60,'Buscando registros de '+mes+'...');
-    var rR = await supa('registros',{select:'*',eq:{mes_ano:mes}});
+    var rR = await supaAll('registros',{mes_ano:mes});
     var regs = rR.map(function(r){return{consultor:r.consultor,clienteId:r.cliente_id,atividadeId:r.atividade_id,codigo:r.codigo,nota:Number(r.nota),mesAno:r.mes_ano,ts:String(r.ts)};});
+    // registros ainda não enviados ao servidor prevalecem sobre a leitura
+    Object.keys(_bufferRegistros).forEach(function(k){
+      var p=_bufferRegistros[k];if(p.mesAno!==mes)return;
+      var i=regs.findIndex(function(r){return r.consultor===p.consultor&&r.clienteId===p.clienteId&&r.atividadeId===p.atividadeId;});
+      if(i>=0)regs[i]=p;else regs.push(p);
+    });
     // Merge com cache de outros meses
     var cacheRegs = getStore('registros',[]).filter(function(r){return r.mesAno!==mes;});
     var mergedRegs = cacheRegs.concat(regs);
@@ -1055,27 +1076,34 @@ function toggleEscopoCheck(key){
 function adicionarAoBuffer(reg){
   var key=reg.consultor+'|'+reg.clienteId+'|'+reg.atividadeId+'|'+reg.mesAno;
   _bufferRegistros[key]=reg;
+  setStore('registros_pend',_bufferRegistros);
   if(_bufferTimer)clearTimeout(_bufferTimer);
   _bufferTimer=setTimeout(function(){despejarBuffer();},1500);
 }
 async function despejarBuffer(){
+  if(_despejando)return;
   var lote=Object.values(_bufferRegistros);
   if(!lote.length)return;
-  _bufferRegistros={};_bufferTimer=null;
+  if(_bufferTimer){clearTimeout(_bufferTimer);_bufferTimer=null;}
+  _bufferRegistros={};_despejando=true;
   try{
     var rows=lote.map(function(r){return{consultor:r.consultor,cliente_id:r.clienteId,atividade_id:r.atividadeId,codigo:r.codigo,nota:r.nota,mes_ano:r.mesAno,ts:r.ts};});
-    await supaInsert('registros',rows,true);
+    await supaInsert('registros',rows,REG_CONFLITO);
+    setStore('registros_pend',_bufferRegistros);
   }catch(e){
-    lote.forEach(function(r){var k=r.consultor+'|'+r.clienteId+'|'+r.atividadeId+'|'+r.mesAno;_bufferRegistros[k]=r;});
+    lote.forEach(function(r){var k=r.consultor+'|'+r.clienteId+'|'+r.atividadeId+'|'+r.mesAno;if(!_bufferRegistros[k])_bufferRegistros[k]=r;});
+    setStore('registros_pend',_bufferRegistros);
+    showToast('\u26a0 N\u00e3o salvou no servidor ('+e.message+'). Tentando de novo...');
     _bufferTimer=setTimeout(function(){despejarBuffer();},5000);
+  }finally{
+    _despejando=false;
+    if(Object.keys(_bufferRegistros).length&&!_bufferTimer)_bufferTimer=setTimeout(function(){despejarBuffer();},500);
   }
 }
 async function salvarRegistrosLote(lote){
   if(!lote.length)return;
-  try{
-    var rows=lote.map(function(r){return{consultor:r.consultor,cliente_id:r.clienteId,atividade_id:r.atividadeId,codigo:r.codigo,nota:r.nota,mes_ano:r.mesAno,ts:r.ts};});
-    await supaInsert('registros',rows,true);
-  }catch(e){console.warn('Erro lote:',e);}
+  var rows=lote.map(function(r){return{consultor:r.consultor,cliente_id:r.clienteId,atividade_id:r.atividadeId,codigo:r.codigo,nota:r.nota,mes_ano:r.mesAno,ts:r.ts};});
+  await supaInsert('registros',rows,REG_CONFLITO);
 }
 function salvarRegistro(consultor,clienteId,atividadeId,codigo,mesAno){
   var regs=getRegistros();
@@ -6226,9 +6254,13 @@ function bindConsultor(){
     if(_bufferTimer){clearTimeout(_bufferTimer);_bufferTimer=null;}
     var lote=Object.values(_bufferRegistros);
     if(lote.length>0){
-      _bufferRegistros={};bS.disabled=true;bS.textContent='Enviando...';
-      try{await salvarRegistrosLote(lote);showToast('✓ Tudo salvo!');}
-      catch(e){showToast('⚠ Salvo localmente');}
+      bS.disabled=true;bS.textContent='Enviando...';
+      try{
+        await salvarRegistrosLote(lote);
+        lote.forEach(function(r){var k=r.consultor+'|'+r.clienteId+'|'+r.atividadeId+'|'+r.mesAno;if(_bufferRegistros[k]&&_bufferRegistros[k].ts===r.ts)delete _bufferRegistros[k];});
+        setStore('registros_pend',_bufferRegistros);showToast('✓ Tudo salvo!');
+      }
+      catch(e){showToast('⚠ NÃO salvou no servidor: '+e.message+'. Os dados ficam guardados e serão reenviados.');if(!_bufferTimer)_bufferTimer=setTimeout(function(){despejarBuffer();},5000);}
       finally{bS.disabled=false;bS.textContent='Salvar preenchimento';}
     }else{showToast('✓ Tudo já está salvo!');}
     render();
@@ -6961,6 +6993,9 @@ async function initApp(){
   render();
 }
 initApp();
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')despejarBuffer();});
+window.addEventListener('pagehide',function(){despejarBuffer();});
+if(Object.keys(_bufferRegistros).length)setTimeout(despejarBuffer,3000);
 
 if('serviceWorker' in navigator){
   window.addEventListener('load',function(){
