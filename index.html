@@ -420,6 +420,17 @@ body.light-mode .btn-lucas:hover{background:#9d174d}
 body:not(.light-mode) input[type=date],body:not(.light-mode) input[type=time],body:not(.light-mode) input[type=datetime-local]{color-scheme:dark}
 body.light-mode input[type=date],body.light-mode input[type=time],body.light-mode input[type=datetime-local]{color-scheme:light}
 body.light-mode .modal-overlay{background:rgba(0,0,0,.45)}
+/* chips de codigo no tema claro */
+body.light-mode select.ativ-fill-select.cod-10:not(#l-user):not(#l-senha),body.light-mode .ativ-fill-select.mx-ro.cod-10{background:#dcfce7!important;color:#166534!important;border-color:#86efac!important}
+body.light-mode select.ativ-fill-select.cod-nao:not(#l-user):not(#l-senha),body.light-mode .ativ-fill-select.mx-ro.cod-nao{background:#fef3c7!important;color:#92400e!important;border-color:#fcd34d!important}
+body.light-mode select.ativ-fill-select.cod-0:not(#l-user):not(#l-senha),body.light-mode .ativ-fill-select.mx-ro.cod-0{background:#fee2e2!important;color:#b91c1c!important;border-color:#fca5a5!important}
+body.light-mode select.ativ-fill-select.cod-5:not(#l-user):not(#l-senha),body.light-mode .ativ-fill-select.mx-ro.cod-5{background:#ffedd5!important;color:#9a3412!important;border-color:#fdba74!important}
+body.light-mode select.ativ-fill-select.cod-cotacao:not(#l-user):not(#l-senha),body.light-mode .ativ-fill-select.mx-ro.cod-cotacao{background:#f3e8ff!important;color:#6b21a8!important;border-color:#d8b4fe!important}
+body.light-mode select.ativ-fill-select.cod-ind:not(#l-user):not(#l-senha),body.light-mode .ativ-fill-select.mx-ro.cod-ind{background:#dbeafe!important;color:#1d4ed8!important;border-color:#93c5fd!important}
+body.light-mode select.ativ-fill-select.cod-cliente:not(#l-user):not(#l-senha),body.light-mode .ativ-fill-select.mx-ro.cod-cliente{background:#ccfbf1!important;color:#0f766e!important;border-color:#5eead4!important}
+body.light-mode select.ativ-fill-select.cod-timing:not(#l-user):not(#l-senha),body.light-mode .ativ-fill-select.mx-ro.cod-timing{background:#fae8ff!important;color:#86198f!important;border-color:#f0abfc!important}
+body.light-mode select.ativ-fill-select.cod-semresp:not(#l-user):not(#l-senha),body.light-mode .ativ-fill-select.mx-ro.cod-semresp{background:#fee2e2!important;color:#991b1b!important;border-color:#fca5a5!important}
+
 /* Login mantém sempre o visual escuro */
 body.light-mode #lgw{--bg:#0f1117;--surface:#1a1d27;--surface2:#222534;--surface3:#2a2e3f;--text:#f0f2f8;--text2:#8b90a8;--text3:#555a75;--border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.12);--accent:#4ade80;--accent2:#22c55e;--accent-light:rgba(74,222,128,.1);--danger:#f87171;--warn:#fbbf24;--ok:#4ade80;--ok-t:#4ade80;--warn-t:#fbbf24;--danger-t:#f87171;--danger-t2:#fca5a5;--info-t:#60a5fa;--purple-t:#a78bfa;--green2-t:#38df87;color:#f0f2f8}
 body.light-mode #lgw input,body.light-mode #lgw select{background:#222534!important;color:#f0f2f8!important;border-color:rgba(255,255,255,.12)!important}
@@ -558,6 +569,22 @@ body.light-mode .kc-cli,body.light-mode .fav,body.light-mode .fb .fl,body.light-
 .oa-foot .oa-first{background:var(--surface2)}
 .oa-hc{padding:12px 6px 10px;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.5px;line-height:1.4;color:var(--text2);text-transform:uppercase;overflow-wrap:anywhere}
 .oa-sm{display:none}
+
+/* tabela atividades x clientes (Meus clientes / Consultores) */
+.mx-wrap{overflow:auto;max-height:calc(100vh - 290px);border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+table.mx{border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:100%}
+table.mx th,table.mx td{padding:6px 7px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);vertical-align:middle;text-align:center}
+table.mx th{position:sticky;top:0;z-index:2;background:var(--surface2);font-family:var(--mono);font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.3px;width:170px;height:54px;line-height:1.25}
+table.mx th span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+table.mx .mx-first{position:sticky;left:0;z-index:3;background:var(--surface);text-align:left;width:210px;border-right:2px solid var(--border2)}
+table.mx th.mx-first{z-index:4;background:var(--surface2)}
+table.mx td.mx-first .mx-nm{font-size:13px;font-weight:500;color:var(--text)}
+table.mx td.mx-first .mx-rs{font-family:var(--mono);font-size:11px;margin-top:2px;color:var(--text2)}
+table.mx td.mx-na{color:var(--text3);font-family:var(--mono);font-size:12px;background:var(--surface2)}
+table.mx select.ativ-fill-select{min-width:0;width:100%;max-width:100%;padding:5px 4px;font-size:11px;text-overflow:ellipsis}
+table.mx .mx-ro{display:block;white-space:normal;min-width:0;padding:4px 6px;line-height:1.25;border-radius:6px;font-family:var(--mono);font-size:11px;font-weight:500;cursor:default}
+.mx-ro{border:1px solid var(--border2);background:var(--surface2);color:var(--text2)}
+table.mx tr:last-child td{border-bottom:none}
 .oa-edit{display:block;margin:5px auto 0;padding:2px 9px;background:transparent;border:1px solid var(--border2);border-radius:6px;color:var(--text2);font-size:11px;cursor:pointer}
 .oa-edit:hover{color:var(--text);border-color:var(--text2)}
 .oa-cell{padding:8px 6px;display:flex;justify-content:center;align-items:center}
@@ -3351,6 +3378,7 @@ function bindKClientes(){setTimeout(kcInitDnd,50);}
 // ATIVIDADES ORDINÁRIAS — matriz cliente x atividade (Feito / Não feito / Não se aplica)
 // ============================================================
 var OA_SQL="create table if not exists atividades_ordinarias (\n  id text primary key,\n  cliente_id text not null,\n  atividade text not null,\n  status text not null default 'nao_feito'\n    check (status in ('feito','nao_feito','nao_se_aplica')),\n  atualizado_por text,\n  atualizado_em timestamptz default now(),\n  criado_por text,\n  criado_em timestamptz default now(),\n  unique (cliente_id, atividade)\n);\nalter table atividades_ordinarias enable row level security;\ndrop policy if exists \"atividades_ordinarias acesso total\" on atividades_ordinarias;\ncreate policy \"atividades_ordinarias acesso total\" on atividades_ordinarias\n  for all to anon, authenticated\n  using (true) with check (true);\ngrant select, insert, update, delete on table public.atividades_ordinarias to anon, authenticated;";
+var OA_NOMES_SQL="create table if not exists oa_nomes (\n  k text primary key,\n  nome text not null,\n  curto text,\n  atualizado_por text,\n  atualizado_em timestamptz default now()\n);\nalter table oa_nomes enable row level security;\ncreate policy oa_nomes_all on oa_nomes for all using (true) with check (true);\ngrant select, insert, update, delete on table public.oa_nomes to anon, authenticated;";
 var OA_GRANT="grant select, insert, update, delete on table public.atividades_ordinarias to anon, authenticated;";
 // as 6 atividades fixas ficam no código; a linha só nasce no banco quando alguém marca a célula (sem linha = "Não feito")
 var OA_FIXAS=[
@@ -3406,13 +3434,15 @@ async function carregarOrdinarias(){
     var res=await supa('atividades_ordinarias',{select:'*'});
     state.oaLinhas=(res||[]).map(function(r){return {id:r.id,clienteId:r.cliente_id,atividade:r.atividade,status:r.status||'nao_feito',atualizadoPor:r.atualizado_por||'',atualizadoEm:r.atualizado_em||'',criadoEm:r.criado_em||''};});
     state.oaErro='';oaSalvarLocal();
+    try{var nr=await supa('oa_nomes',{select:'*'});var mp={};(nr||[]).forEach(function(r){mp[r.k]={nome:r.nome,curto:r.curto||''};});state.oaNomes=mp;setStore('oa_nomes',mp);}catch(en){state.oaNomes=getStore('oa_nomes',{});}
   }catch(e){state.oaLinhas=getStore('oa_linhas',[]);state.oaErro=String((e&&e.message)||e);}
   state.oaCarregado=true;render();
 }
 
 // colunas = as 6 fixas + as atividades extras criadas pelo gestor (na ordem em que foram criadas)
 function oaColunas(){
-  var cols=OA_FIXAS.map(function(f){return {k:f.k,nome:f.nome,curto:f.curto,custom:false};});
+  var ov=state.oaNomes||{};
+  var cols=OA_FIXAS.map(function(f){var o=ov[f.k];return {k:f.k,nome:(o&&o.nome)||f.nome,curto:(o&&(o.curto||o.nome))||f.curto,custom:false};});
   var primeiro=Object.create(null);
   (state.oaLinhas||[]).forEach(function(l){
     if(l.atividade.indexOf('fixa:')===0)return;
@@ -3461,7 +3491,7 @@ function renderOrdinariasPage(){
   var head='<div class="oa-row oa-head"><div class="oa-first" style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--text2)">CLIENTE</div>'
     +cols.map(function(c,ci){
       return '<div class="oa-hc"><span class="oa-lg">'+_attrPrio(c.nome)+'</span><span class="oa-sm">'+_attrPrio(c.curto)+'</span>'
-        +(c.custom&&rfEditor()?'<button type="button" class="oa-edit" onclick="oaEditarAtiv('+ci+')" aria-label="Editar atividade '+_attrPrio(c.nome)+'">\u270E</button>':'')+'</div>';
+        +(rfEditor()?'<button type="button" class="oa-edit" onclick="'+(c.custom?'oaEditarAtiv(':'oaEditarFixa(')+ci+')" aria-label="Editar atividade '+_attrPrio(c.nome)+'">\u270E</button>':'')+'</div>';
     }).join('')+'</div>';
   var corpo=grupos.map(function(g){
     var h='<div class="oa-gr"><div class="oa-grl"><span class="oa-dot" style="background:'+rfCorCons(g.cons)+'"></span><span class="oa-grn">'+_attrPrio(kcNomeCons(g.cons).toUpperCase())+'</span><span class="oa-grc">'+g.itens.length+(g.itens.length===1?' cliente':' clientes')+'</span></div></div>';
@@ -3499,7 +3529,7 @@ function renderOrdinariasPage(){
     +erro
     +'<div class="oa-card" id="oa-scroll"><div class="oa-inner" style="--oa-n:'+cols.length+'">'+head+corpo+rodape+'</div></div>'
     +'<div class="oa-nota">\u201c\u2014\u201d = atividade extra n\u00e3o cadastrada para o cliente (n\u00e3o entra no %).'+(rfEditor()?'':' Voc\u00ea marca as atividades dos seus clientes.')+'</div>'
-    +'</div>'+oaModalHTML()+oaMenuHTML();
+    +'</div>'+oaModalHTML()+oaModalFixaHTML()+oaMenuHTML();
 }
 
 function bindOrdinarias(){
@@ -3569,6 +3599,44 @@ function oaEditarAtiv(ci){
   var ctx=window._oaCtx,c=ctx&&ctx.cols[ci];if(!c||!c.custom||!rfEditor())return;
   var sel={};(state.oaLinhas||[]).forEach(function(l){if(l.atividade===c.k)sel[l.clienteId]=true;});
   state.oaModal={modo:'editar',orig:c.k,nome:c.k,sel:sel};oaRender();
+}
+function oaEditarFixa(ci){
+  var ctx=window._oaCtx,c=ctx&&ctx.cols[ci];if(!c||c.custom||!rfEditor())return;
+  var f=OA_FIXAS.filter(function(x){return x.k===c.k;})[0]||{};
+  state.oaModalFixa={k:c.k,nome:c.nome,curto:c.curto,origNome:f.nome,tem:!!(state.oaNomes&&state.oaNomes[c.k])};oaRender();
+}
+function oaModalFixaHTML(){
+  var d=state.oaModalFixa;if(!d)return '';
+  return '<div class="modal-overlay" onclick="if(event.target===this){state.oaModalFixa=null;oaRender();}"><div class="modal-box">'
+    +'<div class="modal-title">Editar nome da atividade</div>'
+    +'<div style="font-size:12px;color:var(--text2);margin:-8px 0 16px">Muda s\u00f3 o nome exibido. As marca\u00e7\u00f5es de cada cliente continuam como est\u00e3o.</div>'
+    +'<div class="modal-field"><label>NOME *</label><input type="text" id="oa-fx-nome" maxlength="60" value="'+_attrPrio(d.nome||'')+'"></div>'
+    +'<div class="modal-field"><label>NOME CURTO (t\u00edtulo da coluna no celular)</label><input type="text" id="oa-fx-curto" maxlength="30" value="'+_attrPrio(d.curto||'')+'"></div>'
+    +'<div class="modal-actions" style="margin-top:0">'
+      +(d.tem?'<button class="btn-sec" style="margin-right:auto" onclick="oaRestaurarFixa()">Restaurar original</button>':'')
+      +'<button class="btn-sec" onclick="state.oaModalFixa=null;oaRender()">Cancelar</button>'
+      +'<button class="btn-save" onclick="oaSalvarFixa()">Salvar</button>'
+    +'</div></div></div>';
+}
+async function oaSalvarFixa(){
+  var d=state.oaModalFixa;if(!d||!rfEditor())return;
+  var nome=((document.getElementById('oa-fx-nome')||{}).value||'').trim().replace(/\s+/g,' ');
+  var curto=((document.getElementById('oa-fx-curto')||{}).value||'').trim().replace(/\s+/g,' ')||nome;
+  if(!nome){showToast('Informe o nome da atividade');return;}
+  if(oaColunas().some(function(c){return c.nome.toLowerCase()===nome.toLowerCase()&&c.k!==d.k;})){showToast('J\u00e1 existe uma atividade com esse nome');return;}
+  var antes=state.oaNomes?JSON.parse(JSON.stringify(state.oaNomes)):{};
+  state.oaNomes=Object.assign({},antes);state.oaNomes[d.k]={nome:nome,curto:curto};setStore('oa_nomes',state.oaNomes);
+  state.oaModalFixa=null;oaRender();
+  try{await supaInsert('oa_nomes',{k:d.k,nome:nome,curto:curto,atualizado_por:state.usuario,atualizado_em:new Date().toISOString()},true);showToast('\u2713 Nome atualizado!');}
+  catch(e){state.oaNomes=antes;setStore('oa_nomes',antes);oaRender();showToast('Erro ao salvar: '+e.message+(/oa_nomes/.test(e.message)?' (rode o SQL da tabela oa_nomes)':''));}
+}
+async function oaRestaurarFixa(){
+  var d=state.oaModalFixa;if(!d||!rfEditor())return;
+  var antes=state.oaNomes?JSON.parse(JSON.stringify(state.oaNomes)):{};
+  state.oaNomes=Object.assign({},antes);delete state.oaNomes[d.k];setStore('oa_nomes',state.oaNomes);
+  state.oaModalFixa=null;oaRender();
+  try{await supaDelete('oa_nomes',{k:d.k});showToast('\u2713 Nome original restaurado');}
+  catch(e){state.oaNomes=antes;setStore('oa_nomes',antes);oaRender();showToast('Erro: '+e.message);}
 }
 function oaContTxt(){
   var d=state.oaModal||{sel:{}},n=Object.keys(d.sel).filter(function(k){return d.sel[k];}).length;
@@ -4678,28 +4746,7 @@ function renderConsultoresPage(){
   var m=state.mesAtual;var ek=state.clienteExpandido;
   var body=['igor','felipe','paula','ramon'].map(function(c){
     var u=USUARIOS[c];var cls=CM(c,m);
-    var linhas=cls.map(function(cl){
-      var n=calcNota(c,cl.id,m);
-      var ativs=getAtividades().filter(function(a){return a.mesAno===m&&a.ativo&&escopoInclui(a.escopo,cl.id);});
-      var regs=getRegistros().filter(function(r){return r.consultor===c&&r.clienteId===cl.id&&r.mesAno===m;});
-      var feitas_a=ativs.filter(function(a){return regs.find(function(r){return r.atividadeId===a.id;});}).length;
-      var prog=ativs.length?Math.round((feitas_a/ativs.length)*100):0;
-      var eid=c+'_'+cl.id;var isOpen=ek===eid;
-      var exp=isOpen?('<tr><td colspan="6" style="padding:0;background:var(--surface2)">'
-        +'<table style="width:100%;border-collapse:collapse">'
-        +'<tr style="background:var(--surface3)"><th style="padding:6px 12px 6px 20px;font-size:10px;font-family:var(--mono);color:var(--text3);font-weight:400;letter-spacing:1px;text-align:left">ATIVIDADE</th>'
-        +'<th style="padding:6px 12px;font-size:10px;font-family:var(--mono);color:var(--text3);font-weight:400;text-align:left">PREENCHIMENTO</th>'
-        +'<th style="padding:6px 12px;font-size:10px;font-family:var(--mono);color:var(--text3);font-weight:400;text-align:left">NOTA</th></tr>'
-        +renderAtivExpandida(c,cl.id,m)+'</table></td></tr>'):'';
-      return'<tr style="cursor:pointer" onclick="toggleExpand(\''+eid+'\')">'
-        +'<td style="font-weight:500;">'+cl.nome+'</td>'
-        +'<td><span class="badge badge-gray">'+cl.regiao+'</span></td>'
-        +'<td style="font-family:var(--mono);font-size:12px;color:var(--text2)">'+cl.area.toLocaleString('pt-BR')+'</td>'
-        +'<td><span style="font-family:var(--mono);font-weight:500;color:'+notaColor(n||0)+'">'+( n!==null?n+'%':'—')+'</span></td>'
-        +'<td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar" style="width:80px"><div class="progress-fill" style="width:'+prog+'%;background:'+notaColor(prog)+'"></div></div>'
-        +'<span style="font-size:11px;font-family:var(--mono);color:var(--text3)">'+prog+'%</span></div></td>'
-        +'<td style="font-size:12px;color:var(--text3)">'+(isOpen?'▲':'▼')+'</td></tr>'+exp;
-    }).join('');
+    var tabela=mxTabela([{cons:c,cls:cls}],m,false);
     var nota=calcNotaConsultor(c,m);var prog2=progresso(c,m);
     return'<div class="card" style="margin-bottom:20px">'
       +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">'
@@ -4709,7 +4756,7 @@ function renderConsultoresPage(){
       +'<div style="text-align:right"><div style="font-size:22px;font-weight:600;color:'+notaColor(nota)+'">'+nota+'%</div>'
       +'<div style="font-size:11px;font-family:var(--mono);color:var(--text3)">preench. '+prog2+'%</div></div>'
       +'</div>'
-      +'<div class="table-wrap"><table><tr><th>CLIENTE</th><th>REGIÃO</th><th>ÁREA (ha)</th><th>NOTA</th><th>PROGRESSO</th><th></th></tr>'+linhas+'</table></div></div>';
+      +tabela+'</div>';
   }).join('');
   // Edit modal
   var editModalHTML='';
@@ -5209,75 +5256,76 @@ function renderConsultor(){
   return renderClientesConsultor();
 }
 
-function renderClientesConsultor(){
-  var c=state.usuario,u=USUARIOS[c],m=state.mesAtual,cls=CM(c,m),sel=state.clienteSelecionado;
-  var cards=cls.map(function(cl){
-    var n=calcNota(c,cl.id,m);
-    var ativs=getAtividades().filter(function(a){return a.mesAno===m&&a.ativo&&escopoInclui(a.escopo,cl.id);});
-    var regs=getRegistros().filter(function(r){return r.consultor===c&&r.clienteId===cl.id&&r.mesAno===m;});
-    var feitas=ativs.filter(function(a){return regs.find(function(r){return r.atividadeId===a.id;});}).length;
-    var prog=ativs.length?Math.round((feitas/ativs.length)*100):0;
-    return'<div class="client-card'+(sel===cl.id?' selected':'')+'" onclick="state.clienteSelecionado=\''+cl.id+'\';render()">'
-      +'<div style="font-size:15px;font-weight:500;">'+cl.nome+'</div>'
-      +'<div style="font-size:11px;font-family:var(--mono);color:var(--text3);margin-top:2px">'+cl.regiao+'</div>'
-      +'<div style="font-size:13px;font-family:var(--mono);font-weight:500;margin-top:6px;color:'+notaColor(n||0)+'">'+( n!==null?n+'%':'sem dados')+'</div>'
-      +'<div class="progress-bar" style="margin-top:6px"><div class="progress-fill" style="width:'+prog+'%;background:'+notaColor(prog)+'"></div></div>'
-      +'<div style="font-size:10px;font-family:var(--mono);color:var(--text3);margin-top:3px">'+feitas+'/'+ativs.length+' preenchidas</div>'
-      +'</div>';
-  }).join('');
-  var detalhe='';
-  if(sel){
-    var cl=cls.find(function(x){return x.id===sel;});
-    var ativs=getAtividades().filter(function(a){return a.mesAno===m&&a.ativo&&escopoInclui(a.escopo,sel);});
-    var regs=getRegistros().filter(function(r){return r.consultor===c&&r.clienteId===sel&&r.mesAno===m;});
-    var nota=calcNota(c,sel,m);
-    var linhas=ativs.map(function(a){
-      var r=regs.find(function(r){return r.atividadeId===a.id;});
-      var cls2=r?codigoCls(r.codigo):'';
-      var opts=CODIGOS.map(function(cd){
-        return'<option value="'+cd.codigo+'"'+(r&&r.codigo===cd.codigo?' selected':'')+'>'+cd.descricao+'</option>';
-      }).join('');
-      return'<div class="ativ-fill-row"><div class="ativ-fill-name">'+a.nome+'</div>'
-        +'<select class="ativ-fill-select '+cls2+'" data-ativid="'+a.id+'" data-clienteid="'+sel+'" onchange="atualizarCorSelect(this);salvarRegistro(\''+c+'\',this.dataset.clienteid,this.dataset.ativid,this.value,\''+m+'\');mostrarIndicador()">'
-        +'<option value="">— selecionar —</option>'+opts+'</select>'
-        +'<div class="ativ-nota">'+(r?r.nota+'pts':'—')+'</div></div>';
-    }).join('');
-    detalhe='<div class="card" style="margin-top:20px">'
-      +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">'
-      +'<div><div style="font-size:16px;font-weight:500;">'+cl.nome+'</div>'
-      +'<div style="font-size:12px;font-family:var(--mono);color:var(--text3)">'+cl.regiao+' · '+cl.area.toLocaleString('pt-BR')+' ha</div></div>'
-      +'<div style="text-align:right"><div style="font-size:22px;font-weight:600;color:'+notaColor(nota||0)+'">'+( nota!==null?nota+'%':'—')+'</div>'
-      +'<div style="font-size:11px;font-family:var(--mono);color:var(--text3)">'+regs.length+'/'+ativs.length+' preenchidas</div></div></div>'
-      +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)">'
-      +'<span style="font-size:11px;font-family:var(--mono);color:var(--text3);letter-spacing:1px">ATIVIDADES — '+ativs.length+' TOTAL</span>'
-      +'<span id="indicador-salvando" style="opacity:0;transition:opacity .3s;color:var(--ok);font-size:11px;font-family:var(--mono)">● salvando...</span>'
-      +'</div>'
-      +linhas
-      +'<div style="margin-top:16px;display:flex;gap:10px">'
-      +'<button class="btn-save" id="btn-salvar">Salvar preenchimento</button>'
-      +'<button class="btn-sec" onclick="state.clienteSelecionado=null;render()">Voltar</button>'
-      +'</div></div>';
-  }
-  // Edit modal
-  var editModalHTML='';
-  if(state.editAtivModal&&state.editAtivData.id){
-    var ea=state.editAtivData;
-    var escopoAtual=ea.escopo||{};
-    var consultores2=['igor','felipe','paula','ramon'];
-    var escopoEditUI=consultores2.map(function(c){
-      var u=USUARIOS[c];
-      return'<div style="margin-bottom:12px">'        +'<div style="font-size:10px;font-weight:700;letter-spacing:2px;color:'+u.cor+';margin-bottom:6px">'+u.nome.toUpperCase()+'</div>'        +'<div style="display:flex;flex-wrap:wrap;gap:6px">'        +(CLIENTES[c]||[]).map(function(cl){
-          var sel=escopoAtual==='geral'||( typeof escopoAtual==='object'&&!Array.isArray(escopoAtual)&&escopoAtual[cl.id])||( Array.isArray(escopoAtual)&&escopoAtual.indexOf(cl.id)>=0);
-          return'<button class="edit-escopo-btn" data-clid="'+cl.id+'" data-ucolor="'+u.cor+'" style="padding:5px 12px;border-radius:16px;font-size:11px;font-family:var(--mono);cursor:pointer;border:1px solid '+(sel?u.cor:'var(--border2)')+';background:'+(sel?'rgba(0,0,0,.15)':'transparent')+';color:'+(sel?u.cor:'var(--text2)')+'">'+cl.nome+'</button>';
-        }).join('')        +'</div></div>';
-    }).join('');
-    editModalHTML='<div class="modal-overlay" onclick="if(event.target===this){state.editAtivModal=false;render();}">'      +'<div class="modal-box">'      +'<div class="modal-title">Editar Escopo</div>'      +'<div style="font-size:13px;font-weight:600;margin-bottom:16px;color:var(--text)">'+ea.nome+'</div>'      +'<div class="modal-field"><label>CLIENTES NO ESCOPO</label>'      +'<label class="check-item" style="margin-bottom:10px"><input type="checkbox" id="edit-escopo-geral"'+(ea.escopo==="geral"?" checked":"")+' onchange="toggleEditGeral(this)">Todos os clientes (Geral)</label>'      +'<div id="edit-escopo-clientes" style="'+(ea.escopo==="geral"?"opacity:.4;pointer-events:none":"")+'">'+escopoEditUI+'</div>'      +'</div>'      +'<div class="modal-actions">'      +'<button class="btn-sec" onclick="state.editAtivModal=false;render()">Cancelar</button>'      +'<button class="btn-save" id="btn-salvar-edit-ativ">Salvar</button>'      +'</div></div></div>';
-  }
 
+
+/* cores pastel por tipo de preenchimento (mesmas nos dois temas) */
+var COD_PASTEL={
+  'atividade finalizada':['#D3F0DB','#1B6636','#A6DDB6'],
+  'laudo compilado no atlas':['#CCEFE5','#116353','#9ADCCB'],
+  'especificacao enviada — aguardando laudo do cliente':['#DAE5FA','#27479A','#B2C8F2'],
+  'laudo recebido — pendente compilacao no atlas':['#D3EEF6','#16627A','#A7DCEA'],
+  'planilha de cotacao enviada':['#E4DCF7','#58399C','#C8B8EE'],
+  'realizado parcial':['#FFF0C2','#7F5200','#F2D98A'],
+  'sem resposta do cliente':['#FFE1C9','#8F4310','#F6C29B'],
+  'sem resposta':['#FFE1C9','#8F4310','#F6C29B'],
+  'fora de timing':['#F7DCEF','#862D74','#EBB9DC'],
+  'especificacao enviada — cliente ainda nao executou a analise':['#FDE7C4','#855000','#F1CD8B'],
+  'especificacao enviada — cliente nao executou a analise':['#FAD8CF','#933623','#EFB3A4'],
+  'nao realizado':['#F9D3D8','#9C2736','#EEAAB3'],
+  'especificacao de analise nao enviada ao cliente':['#F3CFE0','#8F2A5A','#E5A6C4'],
+  'nao se aplica ao cliente':['#E5E8EF','#454B60','#C6CCD8'],
+  'nao se aplica':['#E5E8EF','#454B60','#C6CCD8'],
+  'sem informacao':['#EBE9E1','#55513F','#D3CFBF'],
+  'sem informacao no cliente':['#E1E9EC','#3F565F','#BFCFD5'],
+  'cliente nao comprou o insumo':['#EDE2D8','#664830','#D8C3AF'],
+  'cliente nao tem recomendacao deste insumo':['#DDE8E0','#3A5744','#BAD0C1']
+};
+function codNorm(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\u2013\u2014-]+/g,'\u2014').replace(/\s*\u2014\s*/g,' \u2014 ').replace(/\s+/g,' ').trim();}
+function codPastel(codigo){
+  var cd=CODIGOS.find(function(c){return c.codigo===codigo;});
+  return COD_PASTEL[codNorm(cd?cd.descricao:codigo)]||COD_PASTEL[codNorm(codigo)]||null;
+}
+function codEstilo(codigo){var p=codPastel(codigo);return p?'background:'+p[0]+' !important;color:'+p[1]+' !important;border-color:'+p[2]+' !important;':'';}
+function mxCor(sel){
+  var p=sel.value?codPastel(sel.value):null;
+  ['background','color','border-color'].forEach(function(k,i){if(p)sel.style.setProperty(k,p[i],'important');else sel.style.removeProperty(k);});
+}
+function mxTabela(grupos,m,editavel){
+  var ativs=getAtividades().filter(function(a){return a.mesAno===m&&a.ativo;});
+  if(!ativs.length)return '<div style="padding:24px;text-align:center;color:var(--text3);font-family:var(--mono);font-size:12px">Nenhuma atividade neste m\u00eas.</div>';
+  var head='<tr><th class="mx-first">CLIENTE</th>'+ativs.map(function(a){return '<th title="'+_attrPrio(a.nome)+'"><span>'+_attrPrio(a.nome)+'</span></th>';}).join('')+'</tr>';
+  var corpo=grupos.map(function(g){
+    return g.cls.map(function(cl){
+      var regs=getRegistros().filter(function(r){return r.consultor===g.cons&&r.clienteId===cl.id&&r.mesAno===m;});
+      var apl=ativs.filter(function(a){return escopoInclui(a.escopo,cl.id);});
+      var feitas=apl.filter(function(a){return regs.find(function(r){return r.atividadeId===a.id;});}).length;
+      var n=calcNota(g.cons,cl.id,m);
+      var cel=ativs.map(function(a){
+        if(!escopoInclui(a.escopo,cl.id))return '<td class="mx-na">\u2014</td>';
+        var r=regs.find(function(x){return x.atividadeId===a.id;});
+        if(!editavel){
+          var cd=r?CODIGOS.find(function(c){return c.codigo===r.codigo;}):null;
+          return '<td><span class="ativ-fill-select mx-ro" style="'+(r?codEstilo(r.codigo):'')+'">'+(r?_attrPrio(cd?cd.descricao:r.codigo):'\u2014')+'</span></td>';
+        }
+        var opts=CODIGOS.map(function(cd){return '<option value="'+cd.codigo+'" style="'+codEstilo(cd.codigo)+'"'+(r&&r.codigo===cd.codigo?' selected':'')+'>'+cd.descricao+'</option>';}).join('');
+        return '<td><select class="ativ-fill-select" title="'+_attrPrio(r?((CODIGOS.find(function(c){return c.codigo===r.codigo;})||{}).descricao||r.codigo):'')+'" style="'+(r?codEstilo(r.codigo):'')+'" data-ativid="'+a.id+'" data-clienteid="'+cl.id+'" aria-label="'+_attrPrio(a.nome+' - '+cl.nome)+'" onchange="mxCor(this);salvarRegistro(\''+g.cons+'\',this.dataset.clienteid,this.dataset.ativid,this.value,\''+m+'\');mostrarIndicador()"><option value="">\u2014 selecionar \u2014</option>'+opts+'</select></td>';
+      }).join('');
+      return '<tr><td class="mx-first"><div class="mx-nm">'+_attrPrio(cl.nome)+'</div><div class="mx-rs"><span style="color:'+notaColor(n||0)+';font-weight:600">'+(n!==null?n+'%':'sem dados')+'</span> \u00b7 '+feitas+'/'+apl.length+' preench.</div></td>'+cel+'</tr>';
+    }).join('');
+  }).join('');
+  if(!corpo)return '<div style="padding:24px;text-align:center;color:var(--text3);font-family:var(--mono);font-size:12px">Nenhum cliente neste m\u00eas.</div>';
+  return '<div class="mx-wrap"><table class="mx" style="width:'+(210+ativs.length*170)+'px">'+head+corpo+'</table></div>';
+}
+function renderClientesConsultor(){
+  var c=state.usuario,u=USUARIOS[c],m=state.mesAtual,cls=CM(c,m);
   return'<div class="page page-fade">'
-    +'<div class="page-header"><div class="page-title">Olá, '+u.nome+'</div><div class="page-sub">Selecione um cliente</div></div>'
-    +'<div class="month-bar"><span style="font-size:12px;font-family:var(--mono);color:var(--text3)">MÊS</span><select id="mes-sel">'+gerarMeses()+'</select></div>'
-    +'<div class="clients-grid">'+cards+'</div>'+detalhe+'</div>';
+    +'<div class="page-header"><div class="page-title">Ol\u00e1, '+u.nome+'</div><div class="page-sub">Preencha as atividades de cada cliente</div></div>'
+    +'<div class="month-bar"><span style="font-size:12px;font-family:var(--mono);color:var(--text3)">M\u00caS</span><select id="mes-sel">'+gerarMeses()+'</select></div>'
+    +mxTabela([{cons:c,cls:cls}],m,true)
+    +'<div style="margin-top:16px;display:flex;align-items:center;gap:12px">'
+    +'<button class="btn-save" id="btn-salvar">Salvar preenchimento</button>'
+    +'<span id="indicador-salvando" style="opacity:0;transition:opacity .3s;color:var(--ok);font-size:11px;font-family:var(--mono)">\u25cf salvando...</span>'
+    +'</div></div>';
 }
 
 function renderProgressoConsultor(){
